@@ -20,12 +20,14 @@ const RETROARCH_KEYS = {
   b1: ['KeyZ', 'z', 90], b2: ['KeyX', 'x', 88], b3: ['KeyA', 'a', 65],
   b4: ['KeyS', 's', 83], b5: ['KeyQ', 'q', 81], b6: ['KeyW', 'w', 87],
 };
-// retrogames.cc runs EmulatorJS (binds read from its Controls Settings screen)
+// retrogames.cc runs EmulatorJS. Its arcade core puts the game's Button 1 on
+// the "Y" key (s) and Button 2 on "B" (x) — checked in game: s = attack,
+// x = jump, s + x = special attack.
 const EJS_KEYS = {
   ...ARROWS,
   coin: ['ShiftRight', 'Shift', 16, 2],
-  b1: ['KeyZ', 'z', 90], b2: ['KeyX', 'x', 88], b3: ['KeyA', 'a', 65],
-  b4: ['KeyS', 's', 83], b5: ['KeyQ', 'q', 81], b6: ['KeyE', 'e', 69],
+  b1: ['KeyS', 's', 83], b2: ['KeyX', 'x', 88], b3: ['KeyZ', 'z', 90],
+  b4: ['KeyA', 'a', 65], b5: ['KeyQ', 'q', 81], b6: ['KeyE', 'e', 69],
 };
 
 // Player keys -> action (same for every game)
@@ -56,12 +58,13 @@ const GAMES = {
     hosts: ['retrogames.cc', 'emulatorjs.com', 'emujs.com', 'cdn.jsdelivr.net'],
     blockPaths: [/emulatorjs\.com\/ad\.html/i, /\/ads?[\/.?]/i],
     keys: EJS_KEYS,
+    // L = special attack in one press (sends Button 1 + Button 2 together)
+    playerMap: { KeyL: 'special' },
     help: [
       ['W A S D', 'Move'],
       ['J', 'Attack'],
       ['K', 'Jump'],
-      ['J + K', 'Special attack'],
-      ['L', 'Button 3'],
+      ['L  (or J + K)', 'Special attack'],
     ],
   },
 };
@@ -295,10 +298,19 @@ app.whenReady().then(() => {
 
   function gameKey(down, code, repeat) {
     if (!current) return;
-    const action = PLAYER_MAP[code];
+    const action = (GAMES[current].playerMap || {})[code] || PLAYER_MAP[code];
     if (!action) return;
     // Any game key closes the help popup and still works
     if (helpOpen && down) setHelp(false);
+
+    if (action === 'special') {
+      // Both attack buttons at once
+      if (down && !repeat) {
+        sendKey('keydown', 'b1'); sendKey('keydown', 'b2');
+        setTimeout(() => { sendKey('keyup', 'b1'); sendKey('keyup', 'b2'); }, 150);
+      }
+      return;
+    }
 
     if (action === 'coin') {
       // Coin must be held a few frames to register
