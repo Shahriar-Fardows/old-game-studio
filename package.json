@@ -1,0 +1,13 @@
+{
+  "name": "old-game-studio",
+  "version": "1.0.0",
+  "description": "Ad-free, fullscreen desktop launcher for classic arcade games played in the browser",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.6.1"
+  }
+}

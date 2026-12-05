@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arcade</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d0d12; color: #eee;
+    font-family: "Segoe UI", system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+  h1 { margin: 0; font-size: 40px; letter-spacing: 2px; color: #ffcf4a; }
+  .games { display: flex; gap: 32px; }
+  .game { width: 360px; padding: 28px; border-radius: 16px; background: #181822;
+    border: 3px solid #2c2c3a; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+  .game:hover, .game:focus { border-color: #ff6fa3; outline: none; background: #1f1f2c; }
+  .num { display: inline-block; width: 44px; height: 44px; line-height: 40px; text-align: center;
+    border: 2px solid #ffcf4a; border-radius: 8px; color: #ffcf4a; font-size: 24px; font-weight: 700; }
+  .name { font-size: 26px; font-weight: 700; margin: 16px 0 6px; }
+  .info { color: #999; font-size: 15px; }
+  .hint { color: #888; font-size: 15px; }
+  kbd { background: #2a2a36; border: 1px solid #555; border-bottom-width: 3px; border-radius: 5px;
+    padding: 1px 8px; font: 600 14px Consolas, monospace; color: #fff; }
+</style>
+</head>
+<body>
+  <h1>Choose a game</h1>
+  <div class="games">
+    <button class="game" data-game="penguin" autofocus>
+      <span class="num">1</span>
+      <div class="name">Penguin Brothers</div>
+      <div class="info">Platform / puzzle</div>
+    </button>
+    <button class="game" data-game="cadillacs">
+      <span class="num">2</span>
+      <div class="name">Cadillacs &amp; Dinosaurs</div>
+      <div class="info">Beat 'em up</div>
+    </button>
+  </div>
+  <div class="hint">Press <kbd>1</kbd> or <kbd>2</kbd>, or click a game &nbsp;·&nbsp;
+    In a game: <kbd>Win</kbd> + <kbd>Shift</kbd> or <kbd>H</kbd> = controls &nbsp;·&nbsp; <kbd>Esc</kbd> = back here</div>
+<script>
+  // main process watches for this hash change and opens the game
+  for (const b of document.querySelectorAll('.game'))
+    b.addEventListener('click', () => { location.hash = 'play-' + b.dataset.game; });
+</script>
+</body>
+</html>
