@@ -83,8 +83,12 @@ const GAMES = {
     keys: KOF_KEYS,
     // Punches on the top row, kicks on the bottom row
     playerMap: { KeyJ: 'b1', KeyK: 'b2', KeyU: 'b3', KeyI: 'b4', KeyL: 'b4' },
-    // Show only the emulator, full window
+    // Show only the emulator, full window. A black "Loading" layer covers the
+    // site page; the emulator sits above it once it starts.
     pageCss: 'html,body{overflow:hidden!important;background:#000!important}' +
+      'body::after{content:"Loading game\\2026";position:fixed;inset:0;z-index:2147482000;' +
+      'display:flex;align-items:center;justify-content:center;background:#000;color:#888;' +
+      'font:20px "Segoe UI",system-ui,sans-serif}' +
       '#emulator-container{position:fixed!important;inset:0!important;width:100vw!important;' +
       'height:100vh!important;max-width:none!important;z-index:2147483000!important;background:#000!important}',
     help: [
@@ -149,12 +153,15 @@ const FRAME_SCRIPT = `(() => {
   window.addEventListener('keyup', relay, true);
   // EmulatorJS: auto-press "PLAY NOW" and keep keyboard input enabled
   // (it ignores keys until the game was clicked once).
-  let playClicked = false;
+  let playTries = 0;
   setInterval(() => {
     if (window.EJS_emulator && !window.EJS_emulator.focused) window.EJS_emulator.focused = true;
-    // arcadespot.com: start the game from its "Play Game" cover (once)
+    // arcadespot.com: press its "Play Game" cover until the emulator appears
+    // (a click before the site's own scripts finish loading does nothing)
     const asPlay = document.querySelector('#as-play-btn');
-    if (asPlay && !playClicked) { playClicked = true; asPlay.click(); }
+    if (asPlay && !document.querySelector('#emulator-container') && playTries++ % 2 === 0) {
+      (asPlay.querySelector('.as-cta') || asPlay).click();
+    }
     for (const el of document.querySelectorAll('a, button, div, span')) {
       if (el.children.length || el.offsetParent === null) continue;
       if (/^\\s*play now\\s*$/i.test(el.textContent)) el.click();
