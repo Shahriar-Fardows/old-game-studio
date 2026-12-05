@@ -30,6 +30,14 @@ const EJS_KEYS = {
   b4: ['KeyA', 'a', 65], b5: ['KeyQ', 'q', 81], b6: ['KeyE', 'e', 69],
 };
 
+// arcadespot.com runs EmulatorJS 4 with the FBNeo core. Neo Geo buttons
+// A/B/C/D sit on the RetroPad B/A/Y/X keys (x/z/s/a); coin is Select (v).
+const KOF_KEYS = {
+  ...ARROWS,
+  coin: ['KeyV', 'v', 86],
+  b1: ['KeyX', 'x', 88], b2: ['KeyZ', 'z', 90], b3: ['KeyS', 's', 83], b4: ['KeyA', 'a', 65],
+};
+
 // Player keys -> action (same for every game)
 const PLAYER_MAP = {
   KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
@@ -53,7 +61,7 @@ const GAMES = {
     ],
   },
   cadillacs: {
-    title: 'Cadillacs & Dinosaurs',
+    title: 'Mustapha (Cadillacs & Dinosaurs)',
     url: fileUrl('cadillacs.html'),
     hosts: ['retrogames.cc', 'emulatorjs.com', 'emujs.com', 'cdn.jsdelivr.net'],
     blockPaths: [/emulatorjs\.com\/ad\.html/i, /\/ads?[\/.?]/i],
@@ -65,6 +73,26 @@ const GAMES = {
       ['J', 'Attack'],
       ['K', 'Jump'],
       ['L  (or J + K)', 'Special attack'],
+    ],
+  },
+  kof98: {
+    title: "The King of Fighters '98",
+    url: 'https://arcadespot.com/game/the-king-of-fighters-98/',
+    hosts: ['arcadespot.com', 'emulatorjs.org', 'cdnjs.cloudflare.com'],
+    blockPaths: [/\/ads?[\/.?]/i, /googletagmanager|google-analytics|cloudflareinsights/i],
+    keys: KOF_KEYS,
+    // Punches on the top row, kicks on the bottom row
+    playerMap: { KeyJ: 'b1', KeyK: 'b2', KeyU: 'b3', KeyI: 'b4', KeyL: 'b4' },
+    // Show only the emulator, full window
+    pageCss: 'html,body{overflow:hidden!important;background:#000!important}' +
+      '#emulator-container{position:fixed!important;inset:0!important;width:100vw!important;' +
+      'height:100vh!important;max-width:none!important;z-index:2147483000!important;background:#000!important}',
+    help: [
+      ['W A S D', 'Move  (W = jump, S = crouch)'],
+      ['J', 'A : light punch'],
+      ['K', 'B : light kick'],
+      ['U', 'C : heavy punch'],
+      ['I  /  L', 'D : heavy kick'],
     ],
   },
 };
@@ -121,8 +149,12 @@ const FRAME_SCRIPT = `(() => {
   window.addEventListener('keyup', relay, true);
   // EmulatorJS: auto-press "PLAY NOW" and keep keyboard input enabled
   // (it ignores keys until the game was clicked once).
+  let playClicked = false;
   setInterval(() => {
     if (window.EJS_emulator && !window.EJS_emulator.focused) window.EJS_emulator.focused = true;
+    // arcadespot.com: start the game from its "Play Game" cover (once)
+    const asPlay = document.querySelector('#as-play-btn');
+    if (asPlay && !playClicked) { playClicked = true; asPlay.click(); }
     for (const el of document.querySelectorAll('a, button, div, span')) {
       if (el.children.length || el.offsetParent === null) continue;
       if (/^\\s*play now\\s*$/i.test(el.textContent)) el.click();
@@ -212,6 +244,7 @@ app.whenReady().then(() => {
       f.executeJavaScript(FRAME_SCRIPT).catch(() => {});
     }
     wc.mainFrame.executeJavaScript(helpScript(GAMES[current])).catch(() => {});
+    if (GAMES[current].pageCss) wc.insertCSS(GAMES[current].pageCss).catch(() => {});
   };
   wc.on('dom-ready', installAll);
   wc.on('did-frame-finish-load', installAll);
@@ -279,6 +312,7 @@ app.whenReady().then(() => {
     if (!current) {
       if (down && (input.code === 'Digit1' || input.code === 'Numpad1')) { e.preventDefault(); openGame('penguin'); }
       if (down && (input.code === 'Digit2' || input.code === 'Numpad2')) { e.preventDefault(); openGame('cadillacs'); }
+      if (down && (input.code === 'Digit3' || input.code === 'Numpad3')) { e.preventDefault(); openGame('kof98'); }
       return;
     }
 

@@ -13,7 +13,8 @@
 | # | Game | যেখান থেকে চলে |
 |---|------|-----------------|
 | 1 | Penguin Brothers | gam.onl |
-| 2 | Cadillacs & Dinosaurs | retrogames.cc |
+| 2 | Mustapha (Cadillacs & Dinosaurs) | retrogames.cc |
+| 3 | The King of Fighters '98 | arcadespot.com |
 
 > গেমের কোনো file (ROM) এই repo-তে নেই। App শুধু ঐ site-গুলোর online player খোলে, তাই **internet লাগবে**।
 
@@ -50,10 +51,12 @@ npm run dist       # dist\Arcade-Games-Setup.exe বানানো
 | Key | কাজ |
 |---|---|
 | `W A S D` / Arrow keys | নড়াচড়া |
-| `J` | Button 1 (Cadillacs: মারা) |
-| `K` | Button 2 (Cadillacs: লাফ) |
-| `L` / `J + K` | Cadillacs: special attack |
-| `L` `I` `U` `O` | বাড়তি বোতাম 3–6 (Penguin Brothers) |
+| `J` | Button 1 · Mustapha: মারা · KOF: A (light punch) |
+| `K` | Button 2 · Mustapha: লাফ · KOF: B (light kick) |
+| `L` | Mustapha: special attack (`J + K`-ও চলে) · KOF: D |
+| `U` | KOF: C (heavy punch) |
+| `I` | KOF: D (heavy kick) |
+| `L` `I` `U` `O` | Penguin Brothers: বাড়তি বোতাম 3–6 |
 | `C` / `5` / `Shift` | Coin |
 | `Enter` / `Space` | Start |
 | `Win + Shift` / `H` | Controls popup |

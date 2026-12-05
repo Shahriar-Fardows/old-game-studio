@@ -10,7 +10,7 @@
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
   h1 { margin: 0; font-size: 40px; letter-spacing: 2px; color: #ffcf4a; }
   .games { display: flex; gap: 32px; }
-  .game { width: 360px; padding: 28px; border-radius: 16px; background: #181822;
+  .game { width: 330px; padding: 28px; border-radius: 16px; background: #181822;
     border: 3px solid #2c2c3a; cursor: pointer; text-align: left; color: inherit; font: inherit; }
   .game:hover, .game:focus { border-color: #ff6fa3; outline: none; background: #1f1f2c; }
   .num { display: inline-block; width: 44px; height: 44px; line-height: 40px; text-align: center;
@@ -32,11 +32,16 @@
     </button>
     <button class="game" data-game="cadillacs">
       <span class="num">2</span>
-      <div class="name">Cadillacs &amp; Dinosaurs</div>
-      <div class="info">Beat 'em up</div>
+      <div class="name">Mustapha</div>
+      <div class="info">Cadillacs &amp; Dinosaurs · Beat 'em up</div>
+    </button>
+    <button class="game" data-game="kof98">
+      <span class="num">3</span>
+      <div class="name">King of Fighters '98</div>
+      <div class="info">Fighting</div>
     </button>
   </div>
-  <div class="hint">Press <kbd>1</kbd> or <kbd>2</kbd>, or click a game &nbsp;·&nbsp;
+  <div class="hint">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, or click a game &nbsp;·&nbsp;
     In a game: <kbd>Win</kbd> + <kbd>Shift</kbd> or <kbd>H</kbd> = controls &nbsp;·&nbsp; <kbd>Esc</kbd> = back here</div>
 <script>
   // main process watches for this hash change and opens the game
