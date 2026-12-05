@@ -36,7 +36,7 @@
       "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "shortcutName": "Arcade Games",
-      "artifactName": "Arcade-Games-Setup-${version}.exe"
+      "artifactName": "Arcade-Games-Setup.exe"
     }
   }
 }

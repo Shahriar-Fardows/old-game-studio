@@ -1,5 +1,13 @@
 # Old Game Studio
 
+<p align="center">
+  <a href="https://github.com/Shahriar-Fardows/old-game-studio/releases/latest/download/Arcade-Games-Setup.exe">
+    <img src="https://img.shields.io/badge/Download-Windows%20Setup%20(.exe)-ffc400?style=for-the-badge&logo=windows&logoColor=black" alt="Download for Windows">
+  </a>
+  <br>
+  <sub>Windows 10/11 · 64-bit · ~120 MB · <a href="https://github.com/Shahriar-Fardows/old-game-studio/releases">সব version</a></sub>
+</p>
+
 একটা ছোট desktop app। এটা দিয়ে browser-এ চলা পুরোনো arcade game **ad ছাড়া, full screen-এ** খেলা যায়, আর সব গেমের key একই রকম সহজ।
 
 | # | Game | যেখান থেকে চলে |
@@ -11,7 +19,7 @@
 
 ## Install (সাধারণ user)
 
-1. [Releases](https://github.com/Shahriar-Fardows/old-game-studio/releases) থেকে `Arcade-Games-Setup-x.y.z.exe` download করুন
+1. উপরের **Download** বোতাম চেপে `Arcade-Games-Setup.exe` নামান
 2. ফাইলটা চালান। Windows যদি "Windows protected your PC" দেখায়, তাহলে **More info → Run anyway** চাপুন (installer-এ code signing নেই, তাই এই সতর্কবার্তা আসে)
 3. Install শেষ হলে **Desktop** আর **Start Menu**-তে `Arcade Games` shortcut বসে যাবে
 4. Taskbar-এ রাখতে চাইলে: Start Menu-তে `Arcade Games` → right click → **Pin to taskbar**
@@ -27,8 +35,10 @@ git clone https://github.com/Shahriar-Fardows/old-game-studio.git
 cd old-game-studio
 npm install
 npm start          # সরাসরি চালানো
-npm run dist       # dist\Arcade-Games-Setup-<version>.exe বানানো
+npm run dist       # dist\Arcade-Games-Setup.exe বানানো
 ```
+
+নতুন version ছাড়তে: `package.json`-এ `version` বাড়ান → `npm run dist` → GitHub-এ নতুন Release বানিয়ে `dist\Arcade-Games-Setup.exe` upload করুন। ফাইলের নাম একই থাকে, তাই Download বোতাম সবসময় সর্বশেষ version দেয়।
 
 | ফাইল | কাজ |
 |---|---|
