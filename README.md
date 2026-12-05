@@ -9,7 +9,16 @@
 
 > গেমের কোনো file (ROM) এই repo-তে নেই। App শুধু ঐ site-গুলোর online player খোলে, তাই **internet লাগবে**।
 
-## চালানোর নিয়ম
+## Install (সাধারণ user)
+
+1. [Releases](https://github.com/Shahriar-Fardows/old-game-studio/releases) থেকে `Arcade-Games-Setup-x.y.z.exe` download করুন
+2. ফাইলটা চালান। Windows যদি "Windows protected your PC" দেখায়, তাহলে **More info → Run anyway** চাপুন (installer-এ code signing নেই, তাই এই সতর্কবার্তা আসে)
+3. Install শেষ হলে **Desktop** আর **Start Menu**-তে `Arcade Games` shortcut বসে যাবে
+4. Taskbar-এ রাখতে চাইলে: Start Menu-তে `Arcade Games` → right click → **Pin to taskbar**
+
+Uninstall: Settings → Apps → `Arcade Games` → Uninstall
+
+## Developer হিসেবে চালানো / build
 
 দরকার: [Node.js](https://nodejs.org) (v20 বা নতুন)
 
@@ -17,8 +26,14 @@
 git clone https://github.com/Shahriar-Fardows/old-game-studio.git
 cd old-game-studio
 npm install
-npm start
+npm start          # সরাসরি চালানো
+npm run dist       # dist\Arcade-Games-Setup-<version>.exe বানানো
 ```
+
+| ফাইল | কাজ |
+|---|---|
+| `package.json` → `build` | installer-এর config (NSIS, shortcut, নাম) |
+| `build/icon.png` | অ্যাপের icon |
 
 ## Controls
 
@@ -27,8 +42,8 @@ npm start
 | `W A S D` / Arrow keys | নড়াচড়া |
 | `J` | Button 1 (Cadillacs: মারা) |
 | `K` | Button 2 (Cadillacs: লাফ) |
-| `J + K` | Cadillacs: special attack |
-| `L` `I` `U` `O` | বাড়তি বোতাম 3–6 |
+| `L` / `J + K` | Cadillacs: special attack |
+| `L` `I` `U` `O` | বাড়তি বোতাম 3–6 (Penguin Brothers) |
 | `C` / `5` / `Shift` | Coin |
 | `Enter` / `Space` | Start |
 | `Win + Shift` / `H` | Controls popup |

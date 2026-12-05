@@ -5,9 +5,38 @@
   "main": "main.js",
   "private": true,
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
   },
-  "dependencies": {
+  "devDependencies": {
+    "electron-builder": "^26.18.0",
     "electron": "^45.6.1"
+  },
+  "author": "Shahriar Fardows",
+  "build": {
+    "appId": "com.oldgamestudio.arcade",
+    "productName": "Arcade Games",
+    "files": [
+      "main.js",
+      "menu.html",
+      "cadillacs.html"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Arcade Games",
+      "artifactName": "Arcade-Games-Setup-${version}.exe"
+    }
   }
 }
